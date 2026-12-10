@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Protocole Blackout</title>
+</head>
+
+<body>
+<header>
+
+    <div class="bloc-info">Agent : <span id="nom-joueur">non connecté</span> </div>
+    <div class="bloc-info">Alerte : <span id="niveau-alerte">0%</span> </div>
+    <div class="bloc-info">Statut : <span id="etat-systeme">En attente</span> </div>
+
+</header>
+<main>
+
+    <section id="ecran-formulaire">
+
+        <h1>Protocole Blackout</h1>
+        <p>Configuration du profil d'infiltration — Nexus Corp</p>
+
+         <form id="formulaire-agent">
+
+            <div class="champ-formulaire">
+            <label for="champ-nom">Nom de code / Identifiant :</label>
+            <input type="text" id="champ-nom" name="nom" required>
+            </div>
+
+            <div class="champ-formulaire">
+            <p>Veuillez choisir votre spécialité :</p>
+            <label><input type="radio" id="specialite-1" name="specialite" value="electronique" checked> Electronique(hardware)</label>
+            <label><input type="radio" id="specialite-2" name="specialite" value="reseau"> Réseau (software)</label>
+            <label><input type="radio" id="specialite-3" name="specialite" value="social"> Ingénierie Sociale (Discrétion)</label>
+            </div>
+            
+            <div class="champ-formulaire">
+            <p>Outils de départ favori :</p>
+            <label><input type="radio" name="outil" value="Multimètre modifié" checked> Multimètre modifié</label>
+            <label><input type="radio" name="outil" value="Clé de décryptage"> Clé de décryptage</label>
+            <label><input type="radio" name="outil" value="Cloneur de badge RFID"> Cloneur de badge RFID</label>
+            </div>
+            <div class="champ-formulaire">
+            <p>Couleur d'affichage du terminal :</p>
+            <label for="couleur-1"><input type="radio" id="couleur-1" name="couleur" value="#00f0ff" checked> Cyan Cyber</label>
+            <label for="couleur-2"><input type="radio" id="couleur-2" name="couleur" value="#00ff41"> Vert Matrix</label>
+            <label for="couleur-3"><input type="radio" id="couleur-3" name="couleur" value="#ffb000"> Ambre Rétro</label>
+            </div>
+            <button type="submit" id="btn-demarrer">Démarrer l'infiltration</button>
+        </form>
+
+    </section>
+
+    <section class="cache" id="ecran-jeu">
+
+     <div class="barre-inventaire">Inventaire : <span id="liste-inventaire">Vide</span></div>
+     <article id="texte-histoire"></article>
+     <div id="liste-choix"></div>
+
+    </section>
+
+</main>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

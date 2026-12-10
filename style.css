@@ -1,0 +1,25 @@
+:root{
+
+    --couleur-principale:#00f0ff;
+
+}
+
+.cache{
+    display:none;
+}
+
+body{
+    background-color:#0b0f14;
+    color:#e0e6ed;
+    font-family: monospace;
+}
+
+h1{
+    color:var(--couleur-principale);
+    
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+}
