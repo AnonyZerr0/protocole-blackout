@@ -11,7 +11,10 @@ const listeInventaire = document.querySelector("#liste-inventaire");
 const texteHistoire = document.querySelector("#texte-histoire");
 const listeChoix = document.querySelector("#liste-choix");
 
+const niveauAlerte = document.querySelector("#niveau-alerte");
 
+let alerte = 0;
+let specialiteChoisie = "";
 
 formulaireAgent.addEventListener("submit", (event) => {
 
@@ -32,6 +35,8 @@ document.documentElement.style.setProperty("--couleur-principale", radioCouleur)
 ecranFormulaire.classList.add("cache");
 ecranJeu.classList.remove("cache");
 
+specialiteChoisie = radioSpecialite;
+afficherScene("scene1");
 
 });
 
