@@ -1,27 +1,46 @@
-:root{
-
-    --couleur-principale:#00f0ff;
-
+/* Copyright (c) 2026 eele14. All Rights Reserved. */
+:root {
+  --couleur-principale: #00f0ff;
 }
 
-.cache{
-    display:none;
+.cache {
+  display: none;
 }
 
-body{
-    background-color:#0b0f14;
-    color:#e0e6ed;
-    font-family: monospace;
+body {
+  background-color: #0b0f14;
+  color: #e0e6ed;
+  font-family: monospace;
 }
 
-h1{
-    color:var(--couleur-principale);
-    
+h1 {
+  color: var(--couleur-principale);
 }
 
-header{
-    display:flex;
-    justify-content:space-between;
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  border-bottom: 1px solid var(--couleur-principale);
+}
+
+main {
+  max-width: 700px;
+  margin: 30px auto;
+}
+
+#ecran-formulaire,
+#ecran-jeu {
+  border: 1px solid var(--couleur-principale);
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.champ-formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 15px;
 }
 
 #image-scene {
@@ -31,4 +50,20 @@ header{
   border: 1px solid var(--couleur-principale);
   border-radius: 6px;
   margin-bottom: 20px;
+}
+
+#liste-choix {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  background-color: #0b0f14;
+  color: var(--couleur-principale);
+  border: 1px solid var(--couleur-principale);
+  padding: 10px;
+  font-family: monospace;
+  cursor: pointer;
 }
