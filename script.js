@@ -3,6 +3,7 @@
 const ecranFormulaire = document.querySelector("#ecran-formulaire");
 const formulaireAgent = document.querySelector("#formulaire-agent");
 const ecranJeu = document.querySelector("#ecran-jeu");
+const imageScene = document.querySelector("#image-scene");
 
 const nomJoueur = document.querySelector("#nom-joueur");
 const etatSysteme = document.querySelector("#etat-systeme");
@@ -40,3 +41,32 @@ afficherScene("scene1");
 
 });
 
+const histoire = {
+  scene1: {
+    texte: "Scène 1 : Tu arrives devant Nexus Corp. Une caméra balaie l'entrée principale, mais une grille d'aération est ouverte sur le côté.",
+    image: "images/scene1.jpeg",
+    choix: [
+      { texte: "Passer discrètement par la grille d'aération", vers: "scene2", alerte: 0 },
+      { texte: "Crocheter la serrure de la porte principale", vers: "scene2", alerte: 20 }
+    ]
+  },
+  }
+
+
+
+  function afficherScene(nomScene) {
+
+   const scene = histoire[nomScene];
+   
+   texteHistoire.textContent = scene.texte;
+   listeChoix.innerHTML = "";
+    
+   imageScene.src = scene.image;
+   imageScene.classList.remove("cache");
+
+  }
+
+
+
+
+ 
