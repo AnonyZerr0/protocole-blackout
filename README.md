@@ -37,7 +37,3 @@ Avant de lancer la narration, l'utilisateur remplira un formulaire de configurat
 3. Outil de départ favori (Boutons radio) :
    - Le joueur choisit un équipement de départ parmi deux options (ex. : Multimètre modifié ou Clé de décryptage).
    - Usage narratif : L'objet est ajouté dès le départ dans l'inventaire du `runState` et permet d'emprunter un chemin alternatif dès le 3e ou 4e nœud de l'histoire.
-
-4. Préférence d'affichage du terminal (Optionnel / Cosmétique) :
-   - Choix d'une couleur d'accentuation pour l'interface (ex. : Vert Matrix, Ambre Rétro ou Cyan Cyber).
-   - Usage technique et visuel : Enregistré dans l'état du joueur, ce choix applique dynamiquement une classe CSS ou modifie les variables CSS (`--accent-color`) sur la page principale pour personnaliser l'ambiance visuelle de la partie.
