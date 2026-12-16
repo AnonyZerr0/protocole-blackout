@@ -16,6 +16,7 @@ const niveauAlerte = document.querySelector("#niveau-alerte");
 
 let alerte = 0;
 let specialiteChoisie = "";
+let outilChoisi = "";
 
 formulaireAgent.addEventListener("submit", (event) => {
 
@@ -33,6 +34,13 @@ ecranFormulaire.classList.add("cache");
 ecranJeu.classList.remove("cache");
 
 specialiteChoisie = radioSpecialite;
+outilChoisi = radioOutil;
+
+
+  localStorage.setItem("nomAgent", champNom);
+  localStorage.setItem("specialiteAgent", radioSpecialite);
+  localStorage.setItem("outilAgent", radioOutil);
+
 afficherScene("scene1");
 
 });
@@ -73,14 +81,18 @@ const histoire = {
       { texte: "Tenter plusieurs mots de passe au hasard", vers: "scene5", alerte: 25 }
     ]
   },
-  scene5: {
+    scene5: {
     texte: "Scène 5 : Te voilà devant le serveur central de Nexus Corp. Les dossiers secrets sont accessibles.",
     image: "images/scene5.jpeg",
     choix: [
-      { texte: "Copier les fichiers lentement pour rester invisible", vers: "scene6", alerte: 0 },
+      { texte: "[Multimètre modifié] Réguler la tension du serveur pour copier sans trace", vers: "scene6", alerte: 0, outil: "Multimètre modifié" },
+      { texte: "[Clé de décryptage] Extraire les dossiers chiffrés en silence", vers: "scene6", alerte: 0, outil: "Clé de décryptage" },
+      { texte: "[Cloneur de badge RFID] Simuler un accès administrateur local", vers: "scene6", alerte: 0, outil: "Cloneur de badge RFID" },
+      { texte: "Copier les fichiers lentement sans outil", vers: "scene6", alerte: 10 },
       { texte: "Lancer un transfert rapide à pleine puissance", vers: "scene6", alerte: 25 }
     ]
   },
+
   scene6: {
     texte: "Scène 6 : Le transfert est terminé, mais la ronde de nuit automatique verrouille le bâtiment ! Les portes coupe-feu commencent à descendre.",
     image: "images/scene6.jpeg",
@@ -138,14 +150,83 @@ const histoire = {
   }
 };
 
-function afficherScene(nomScene) {
 
+
+
+
+function afficherScene(nomScene) {
   const scene = histoire[nomScene];
+
+  sessionStorage.setItem("sceneEnCours", nomScene);
+  sessionStorage.setItem("alerteEnCours", alerte);
+
+  if (scene.image) {
+    imageScene.src = scene.image;
+    imageScene.classList.remove("cache");
+  } else {
+    imageScene.classList.add("cache");
+  }
 
   texteHistoire.textContent = scene.texte;
   listeChoix.innerHTML = "";
 
-  imageScene.src = scene.image;
-  imageScene.classList.remove("cache");
+  for (let i = 0; i < scene.choix.length; i++) {
+    const unChoix = scene.choix[i];
 
+    if ((unChoix.condition === undefined || unChoix.condition === specialiteChoisie) && (unChoix.outil === undefined || unChoix.outil === outilChoisi)) {
+
+      const bouton = document.createElement("button");
+      bouton.textContent = unChoix.texte;
+
+      bouton.addEventListener("click", () => {
+        alerte = alerte + unChoix.alerte;
+        if (alerte > 100) {
+          alerte = 100;
+        }
+        niveauAlerte.textContent = alerte + "%";
+
+        if (alerte >= 100) {
+          afficherScene("fin_verrouillage");
+        } else {
+          afficherScene(unChoix.vers);
+        }
+      });
+
+      listeChoix.appendChild(bouton);
+    }
+  }
+
+  if (scene.choix.length === 0) {
+    const boutonRejouer = document.createElement("button");
+    boutonRejouer.textContent = "Rejouer";
+
+    boutonRejouer.addEventListener("click", () => {
+      sessionStorage.clear();
+      location.reload();
+    });
+
+    listeChoix.appendChild(boutonRejouer);
+  }
+}
+
+if (localStorage.getItem("nomAgent") !== null) {
+  document.querySelector("#champ-nom").value = localStorage.getItem("nomAgent");
+}
+
+if (sessionStorage.getItem("sceneEnCours") !== null) {
+
+  nomJoueur.textContent = localStorage.getItem("nomAgent");
+  listeInventaire.textContent = localStorage.getItem("outilAgent");
+  specialiteChoisie = localStorage.getItem("specialiteAgent");
+  outilChoisi = localStorage.getItem("outilAgent");
+
+  alerte = Number(sessionStorage.getItem("alerteEnCours"));
+
+  niveauAlerte.textContent = alerte + "%";
+  etatSysteme.textContent = "Infiltration en cours";
+
+  ecranFormulaire.classList.add("cache");
+  ecranJeu.classList.remove("cache");
+
+  afficherScene(sessionStorage.getItem("sceneEnCours"));
 }
